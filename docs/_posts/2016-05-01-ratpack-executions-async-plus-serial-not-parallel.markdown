@@ -245,7 +245,7 @@ Your requests will all be made one after the other, even though you are using fu
 
 Demonstrating this takes a bit of setup.  Here is a stub embedded ratpack app that our application under test will use as a back-end service.  
 
-Each GET request to `http://localhost:<port>/:sleepFor>` will `sleep` and then return back to the caller.  We `sleep` on a `Blocking` thread so we don't hold up our compute threads as `sleep` is blocking!
+Each GET request to `http://localhost:<port>/:sleepFor` will `sleep` and then return back to the caller.  We `sleep` on a `Blocking` thread so we don't hold up our compute threads as `sleep` is blocking!
 
 ```
 EmbeddedApp stubApp = GroovyEmbeddedApp.of {

@@ -74,7 +74,7 @@ The currently open segment, `060000.log`, is where new records are appended.  It
 
 We have `750MiB + 750MiB = 1.5GiB` of "clean" bytes on this partition.  We have `500MiB` of "dirty" bytes eligible for compaction that have not been cleaned on this partition.
 
-This partition's dirty ratio is `0.25` (`500MiB dirty / 2iGB total closed`), and (with the default `min.cleanable.dirty.ratio=0.5`) it is considered "clean" and will not be selected for cleaning.
+This partition's dirty ratio is `0.25` (`500MiB dirty / 2GiB total closed`), and (with the default `min.cleanable.dirty.ratio=0.5`) it is considered "clean" and will not be selected for cleaning.
 
 But what happens when we close the open segment?
 
@@ -231,7 +231,7 @@ This script uses `kcat` to emit the offset (`%o`) and timestamp (`%T`) of each e
 
 ```shell
 kcat -C -e -q -b "mybroker.example.com:9092" -t "my-topic" -p 0 -f '%o\t%T\n' |
-  gawk'
+  gawk '
     $1 > last_offset + 1 {
       last_gap_offset = $1
       last_gap_epoch = $2
@@ -247,7 +247,7 @@ kcat -C -e -q -b "mybroker.example.com:9092" -t "my-topic" -p 0 -f '%o\t%T\n' |
       print "last gap time: ", strftime("%Y-%m-%dT%H:%M:%S", substr(last_gap_epoch, 1, 10))
       print "last offset: ", last_offset
       print "last row: ", last_row
-      print "contiguous ~dirty since gap: ", last_row - last_gap_row
+      print "contiguous ~dirty rows since gap: ", last_row - last_gap_row
     }
   '
 last gap offset:  4156372102
@@ -378,7 +378,7 @@ After compaction, the dirty ratio for the partition above is `0.0`.  All closed 
 
 More time passes, and we've written a few more values for `guava` and `kiwi` to our `004.log` open segment.  After a week, segment `004.log` is closed and marked "dirty". A new segment, `008.log`, is opened, and a new value for `guava` is appended at offset `8`.
 
-![compaction runs again and removes the 'lime' tombstone](/images/2023/07/compaction-8.png "compaction runs again and removes the 'lime' tombstone"){: .center-image }
+![compaction runs again and removes the 'grape' tombstone](/images/2023/07/compaction-8.png "compaction runs again and removes the 'grape' tombstone"){: .center-image }
 
 Our dirty ratio (assuming all events are the same size) is now `0.67` (two events in the previously cleaned segment/six events in all closed segments).
 
