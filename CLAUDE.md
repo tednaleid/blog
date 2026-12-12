@@ -27,6 +27,13 @@ not copy theme files in without a reason to change them.
 Images go in `docs/images/YYYY/MM/` and are referenced site-relative
 (`/images/...`), never with an absolute host.
 
+## HTML and CSS
+
+For HTML and CSS work, consult the guides in `GoogleChrome/modern-web-guidance`
+under `skills/modern-web-guidance/guides/`, read with `gh api`. Do not run its
+`npx` tool. Target Baseline Widely available features, with no polyfills and no
+JavaScript on the site.
+
 ## Deploys
 
 Pushing to `main` runs `.github/workflows/pages.yml`, which runs `just check`
