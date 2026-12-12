@@ -408,7 +408,7 @@ echo '[{"id": 123}, {"id": "456"}]' | jq '.[].id | numbers'
 123
 ```
 
-#### `..` Recursive Decent Value Selector
+#### `..` Recursive Descent Value Selector
 
 The `..` selector will recursively descend down the currently selection and emit each:
 
