@@ -635,6 +635,7 @@ There are _many_ features and uses of `jq` that I haven't documented here, I've 
 - [Cookbook](https://github.com/stedolan/jq/wiki/Cookbook)
 - [Advanced Topics](https://github.com/stedolan/jq/wiki/Advanced-Topics)
 - [Avoiding Pitfalls](https://github.com/stedolan/jq/wiki/How-to:-Avoid-Pitfalls)
+- [Visual JSON Viewer](https://aarrange.com/json-viewer) - browser-based JSON explorer, can copy values as `jq` expressions
 
 ### Using `jq` across _many_ http requests
 
