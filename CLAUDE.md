@@ -31,8 +31,10 @@ Images go in `docs/images/YYYY/MM/` and are referenced site-relative
 
 For HTML and CSS work, consult the guides in `GoogleChrome/modern-web-guidance`
 under `skills/modern-web-guidance/guides/`, read with `gh api`. Do not run its
-`npx` tool. Target Baseline Widely available features, with no polyfills and no
-JavaScript on the site.
+`npx` tool. Target Baseline Widely available features, with no polyfills.
+
+JavaScript is allowed only as an enhancement: every page has to read and
+navigate correctly with scripting turned off.
 
 ## Deploys
 
