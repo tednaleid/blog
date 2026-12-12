@@ -20,3 +20,15 @@
 .page-home .projects h2 { font-size: 1rem; margin: 0; }
 .page-home .projects p { margin: 0; }
 .page-home .projects .description { color: inherit; }
+
+/* the contents link for the section being read */
+.contents a {
+  display: block;
+  padding-left: 0.5rem;
+  border-left: 2px solid transparent;
+}
+
+.contents a[aria-current] {
+  color: var(--ink);
+  border-left-color: var(--ink);
+}

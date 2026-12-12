@@ -80,6 +80,24 @@ def contents(body):
     return '<nav class="contents" aria-label="Contents"><h2>Contents</h2><ol>' + "".join(items) + "</ol></nav>"
 
 
+# marks the contents link for the section being read; the only script on the site
+CONTENTS_SCRIPT = """<script type="module">
+const links = [...document.querySelectorAll('.contents a')];
+const headings = links.map(link => document.getElementById(link.hash.slice(1)));
+let active;
+const sync = () => {
+  const next = links[headings.findLastIndex(heading => heading.getBoundingClientRect().top < 120)];
+  if (next === active) return;
+  active?.removeAttribute('aria-current');
+  next?.setAttribute('aria-current', 'true');
+  next?.scrollIntoView({ block: 'nearest' });
+  active = next;
+};
+addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+sync();
+</script>"""
+
+
 def page(direction, name, title, main):
     others = " ".join(
         f'<a href="../{slug}/{name}.html">{label}</a>' for slug, label in DIRECTIONS.items()
@@ -114,6 +132,7 @@ def page(direction, name, title, main):
 </main>
 {footer}
 </div>
+{CONTENTS_SCRIPT if direction == "index-c" and name == "post" else ""}
 <p class="mockup-switch">Mockup only, not part of the design: {others} <a href="../index.html">all</a></p>
 </body>
 </html>
@@ -148,7 +167,7 @@ def project_entries(projects, compact=False):
         else:
             rows.append(
                 f'<li><h2>{name}</h2><p class="description">{description}</p>'
-                f'<p class="forms">{forms}.{links}</p></li>'
+                f'<p class="forms">{forms}{links}</p></li>'
             )
     return f'<ul class="projects">{"".join(rows)}</ul>'
 
