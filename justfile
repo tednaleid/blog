@@ -67,6 +67,11 @@ new TITLE:
     printf -- '---\ntitle: "%s"\n---\n\n' "{{ TITLE }}" > "$path"
     echo "$path"
 
+# render the redesign mockups and serve them at http://127.0.0.1:4001
+mockups: build
+    mockups/build.py
+    python3 -m http.server 4001 --bind 127.0.0.1 --directory mockups/_out
+
 # report common configuration problems
 [working-directory('docs')]
 doctor:
@@ -79,7 +84,7 @@ update:
 
 # remove build output and caches
 clean:
-    rm -rf docs/_site docs/.jekyll-cache
+    rm -rf docs/_site docs/.jekyll-cache mockups/_out
 
 # install a pre-commit hook that runs `just check`
 install-hooks:

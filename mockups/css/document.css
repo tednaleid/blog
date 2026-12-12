@@ -1,0 +1,123 @@
+/* ABOUTME: Mockup stylesheet for the Document direction: one serif text face in a narrow column. */
+/* ABOUTME: Structure comes from spacing and type size; the only color is on links. */
+
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#1a1a1a, #e6e6e6);
+  --paper: light-dark(#ffffff, #161616);
+  --quiet: light-dark(#5c5c5c, #a6a6a6);
+  --rule: light-dark(#8c8c8c, #777777);
+  --link: light-dark(#0b3d91, #a8c4ff);
+  --visited: light-dark(#5a2a82, #cdb4f0);
+  --code-ground: light-dark(#f2f2f2, #242424);
+}
+
+body {
+  margin: 0;
+  padding: 0 1.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.page {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+a { color: var(--link); }
+a:visited { color: var(--visited); }
+
+.site-header {
+  padding-block: 2rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2.5rem;
+}
+
+.site-title {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-title:visited { color: inherit; }
+
+.site-header nav a { margin-right: 1rem; }
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 { font-size: 2rem; margin-block: 0 0.5rem; }
+h2 { font-size: 1.5rem; margin-block: 2.5rem 0.75rem; }
+h3 { font-size: 1.25rem; margin-block: 2rem 0.5rem; }
+h4 { font-size: 1.125rem; margin-block: 2rem 0.5rem; }
+
+/* the "#" link after each heading */
+:is(h2, h3, h4) > a[href^="#"] {
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+.post-date, .intro, .forms, .posts time { color: var(--quiet); }
+.post-date { margin-top: 0; }
+
+.posts, .projects {
+  list-style: none;
+  padding: 0;
+}
+
+.posts li { margin-bottom: 1.25rem; }
+.posts a { font-size: 1.25rem; }
+.posts time { display: block; font-size: 1rem; }
+
+.projects li { margin-bottom: 2rem; }
+.projects h2 { font-size: 1.25rem; margin-block: 0 0.25rem; }
+.projects p { margin-block: 0; }
+.forms { font-size: 1rem; }
+.forms a { margin-left: 0.5rem; }
+
+img {
+  max-width: 100%;
+  height: auto;
+  /* the diagrams are black ink on a transparent ground */
+  background: light-dark(transparent, #ffffff);
+}
+
+code, pre {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+}
+
+:not(pre) > code {
+  background: var(--code-ground);
+  padding: 0.1em 0.25em;
+}
+
+pre {
+  background: var(--code-ground);
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  line-height: 1.45;
+}
+
+.site-footer {
+  margin-top: 4rem;
+  padding-block: 1rem 2rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1rem;
+}
+
+.site-footer a { margin-right: 1rem; }
+
+.mockup-switch {
+  font: 0.8125rem system-ui, sans-serif;
+  text-align: center;
+  color: var(--quiet);
+}

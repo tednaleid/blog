@@ -1,0 +1,154 @@
+/* ABOUTME: Mockup stylesheet for the Code-forward direction: prose in a narrow column on the left. */
+/* ABOUTME: Code blocks and diagrams run wider than the prose and carry the most weight on the page. */
+
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#161616, #e8e8e8);
+  --paper: light-dark(#ffffff, #141414);
+  --quiet: light-dark(#595959, #a8a8a8);
+  --rule: light-dark(#8c8c8c, #777777);
+  --link: light-dark(#075e66, #7fd3da);
+  --inline-code-ground: light-dark(#eeeeee, #2a2a2a);
+  --code-ground: light-dark(#1b1d1f, #000000);
+  --code-ink: #e6e6e6;
+  --prose: 40rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.page {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 5vw, 4rem);
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+  margin-bottom: 3rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.site-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header nav { display: flex; gap: 1.25rem; }
+
+/* prose keeps a readable measure; code, diagrams, and lists of them may run wider */
+main > :is(h1, p, ul),
+.post > header,
+.post-content > * {
+  max-width: var(--prose);
+}
+
+.post-content > :is(.highlighter-rouge, p:has(> img)) {
+  max-width: none;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 { font-size: 2.25rem; margin-block: 0 0.5rem; }
+h2 { font-size: 1.5rem; margin-block: 3.5rem 1rem; }
+h3 { font-size: 1.25rem; margin-block: 2.5rem 0.75rem; }
+h4 { font-size: 1.0625rem; margin-block: 2.5rem 0.5rem; }
+
+:is(h2, h3, h4) > a[href^="#"] {
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+.post-date, .intro, .forms, .posts time { color: var(--quiet); }
+.post-date { margin-top: 0; font-variant-numeric: tabular-nums; }
+
+.posts, .projects {
+  list-style: none;
+  padding: 0;
+}
+
+.posts li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0 1rem;
+  margin-bottom: 0.875rem;
+}
+
+.posts time { font-variant-numeric: tabular-nums; }
+.posts a { font-size: 1.125rem; font-weight: 600; }
+
+.projects li { margin-bottom: 1.75rem; }
+.projects h2 { font-size: 1.125rem; margin-block: 0 0.125rem; }
+.projects p { margin-block: 0; }
+.forms { font-size: 0.9375rem; }
+.forms a { margin-left: 0.5rem; }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: light-dark(transparent, #ffffff);
+}
+
+code, pre {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+:not(pre) > code {
+  font-size: 0.875em;
+  background: var(--inline-code-ground);
+  padding: 0.1em 0.3em;
+}
+
+pre {
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--code-ground);
+  color: var(--code-ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+pre:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* the block keeps its own colors when the system forces a palette */
+@media (forced-colors: active) {
+  pre { border: 1px solid CanvasText; }
+}
+
+pre .c, pre .c1, pre .cm { color: #a9b0b6; }
+pre .s, pre .s1, pre .s2 { color: #b9dca0; }
+pre .k, pre .nb { color: #f2cf7e; }
+
+.site-footer {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 5rem;
+  padding-block: 1.25rem 2.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+}
+
+.mockup-switch {
+  font: 0.8125rem system-ui, sans-serif;
+  text-align: center;
+  color: var(--quiet);
+}

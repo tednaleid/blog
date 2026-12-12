@@ -1,0 +1,101 @@
+# ABOUTME: The open source projects listed on the projects page, in display order.
+# ABOUTME: Each description is the same sentence used as that repo's GitHub description.
+
+- name: montty
+  description: >-
+    A macOS terminal app built on Ghostty's engine, with vertical tabs and
+    per-tab, per-surface, and per-repo colors that give you a sense of place
+    among many terminals.
+  forms: [macOS app, CLI]
+  repo: https://github.com/tednaleid/montty
+
+- name: limn
+  description: >-
+    A keyboard-first mind map editor that works offline, available as an
+    Obsidian plugin, a macOS app, and in the browser.
+  forms: [Obsidian plugin, macOS app, web app]
+  repo: https://github.com/tednaleid/limn
+  links:
+    - text: Obsidian plugin page
+      url: https://community.obsidian.md/plugins/limn
+    - text: Open in the browser
+      url: https://tednaleid.github.io/limn/
+
+- name: veer
+  description: >-
+    A CLI that installs Claude Code hooks to rewrite or block the agent's tool
+    calls, and check its replies, against your rules.
+  forms: [CLI, Claude Code hooks]
+  repo: https://github.com/tednaleid/veer
+
+- name: claude-plugins
+  description: >-
+    Claude Code plugins for project setup, code review, and session handoff.
+  forms: [Claude Code plugins]
+  repo: https://github.com/tednaleid/claude-plugins
+
+- name: quoth
+  description: >-
+    A Chrome and Firefox extension that shows a searchable, clickable
+    transcript beside YouTube videos.
+  forms: [Browser extension]
+  repo: https://github.com/tednaleid/quoth
+  links:
+    - text: Chrome Web Store
+      url: https://chromewebstore.google.com/detail/quoth/gmhblbmmgbhmbanacbdikjpephmdkeab
+    - text: Firefox Add-ons
+      url: https://addons.mozilla.org/en-US/firefox/addon/quoth/
+
+- name: fiti
+  description: >-
+    A macOS overlay for drawing on top of any app during screen shares, demos,
+    and recordings.
+  forms: [macOS menubar app]
+  repo: https://github.com/tednaleid/fiti
+
+- name: sumpig
+  description: >-
+    A fast CLI that fingerprints a directory tree to verify that a backup or
+    synced copy matches the original byte for byte.
+  forms: [CLI]
+  repo: https://github.com/tednaleid/sumpig
+
+- name: keylight
+  description: >-
+    macOS menubar app and CLI that control a set of Elgato Key Lights as one
+    rig.
+  forms: [macOS menubar app, CLI]
+  repo: https://github.com/tednaleid/keylight
+
+- name: slarc
+  description: >-
+    Archive Slack conversations into searchable, re-renderable files.
+  forms: [CLI]
+  repo: https://github.com/tednaleid/slarc
+
+- name: ganda
+  description: >-
+    A CLI that requests the URLs piped to it in parallel, hundreds to
+    millions, and echoes or saves each response.
+  forms: [CLI]
+  repo: https://github.com/tednaleid/ganda
+  links:
+    - text: Post about it
+      url: /2018/04/04/using-http-apis-on-the-command-line-3-ganda.html
+
+- name: grounded
+  description: >-
+    macOS menubar app that monitors a home ChargePoint charger and fires
+    persistent notifications on state changes.
+  forms: [macOS menubar app]
+  repo: https://github.com/tednaleid/grounded
+
+- name: grimdawn-devotions
+  description: >-
+    A browser-based devotion planner for the game Grim Dawn, with the parsed
+    dataset behind it.
+  forms: [Web app]
+  repo: https://github.com/tednaleid/grimdawn-devotions
+  links:
+    - text: Open the planner
+      url: https://tednaleid.github.io/grimdawn-devotions/
