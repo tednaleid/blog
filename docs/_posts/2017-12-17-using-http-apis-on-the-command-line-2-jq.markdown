@@ -79,7 +79,7 @@ echo '{"a": {"b": {"c": {"d": "value"}}}}' | jq '.a.b.c.d'
 
 ### Compact Output (reverse-pretty printing) with `-c`
 
-This example uses a [heredoc](https://www.tldp.org/LDP/abs/html/here-docs.html) to give `jq` pretty-printed JSON and having it compact it to a single line:
+This example uses a [heredoc](https://www.tldp.org/LDP/abs/html/here-docs.html) to give `jq` pretty-printed JSON and have it compact it to a single line:
 
 input:
 ```
@@ -122,7 +122,7 @@ bar
 
 ### Output Sorted JSON Keys with `-S`
 
-If you want the JSON that is emitted to have sorted keys (maybe for diffing/comparing to other output), you 
+If you want the JSON that is emitted to have sorted keys (maybe for diffing/comparing to other output), you can use `-S`:
 
 ```
 echo '{"z": "fourth", "a": "first", "y": "third", "b": "second"}' | jq -S '.'
@@ -259,7 +259,7 @@ echo '[1, 2, 3, 4, 5, 6, 7]' | jq '.[1, 3, 5]'
 
 ### `keys` Selector
 
-If you want to a list all of the keys in an object, use the `keys` selector:
+If you want to list all of the keys in an object, use the `keys` selector:
 
 ```
 echo '{"z": "fourth", "a": "first", "y": "third", "b": "second"}' | jq -c 'keys'
@@ -300,7 +300,7 @@ echo '{"a": {"b": {"c1": "value", "c2": "other"}}}' | jq '.a | .b | .c1, .c2'
 "other"
 ```
 
-Parenthesis can be used to group filters together:
+Parentheses can be used to group filters together:
 
 ```
 echo '{"a1": {"b": {"c": "value"}}, "a2": "other"}' | jq '(.a1 | .b | .c), .a2'
@@ -410,7 +410,7 @@ echo '[{"id": 123}, {"id": "456"}]' | jq '.[].id | numbers'
 
 #### `..` Recursive Descent Value Selector
 
-The `..` selector will recursively descend down the currently selection and emit each:
+The `..` selector will recursively descend down the current selection and emit each:
 
 ```
 echo '{"a": {"b": {"c": "value"}}}' | jq '.a | ..'
@@ -494,7 +494,7 @@ echo '{"created_date_time":"2017-08-17T19:02:51Z"}' | jq '.created_date_time | f
 1502996571
 ```
 
-given a stream of events that have created_date_time field like this:
+given a stream of events that have a created_date_time field like this:
 
     {"id":"169","created_date_time":"2016-01-01T00:00:00Z"}
     {"id":"170","created_date_time":"2017-08-17T19:02:51Z"}
@@ -531,7 +531,7 @@ EOF
 
 Using `debug` in your pipeline expression will emit what the current value of something is and can be useful for figuring out what is causing errors:
 
-This example shows us why the select that is looking for numbers we are picking `123` but not `"456"`:
+This example shows us why the select that is looking for numbers is picking `123` but not `"456"`:
 
 ```
 echo '[{"id": 123}, {"id": "456"}]' | jq '.[] | select(.id | debug | type == "number")'

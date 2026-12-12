@@ -10,7 +10,7 @@ We need a way to tell Kafka which events are OK to purge.
 
 The [cleanup.policy](https://kafka.apache.org/documentation/#topicconfigs_cleanup.policy) configuration value controls this.  It has three valid settings:
 
-- `cleanup.policy=delete` - This is the default setting.  This policy gives Kafka permission to occasionally remove events older than [retention.ms](https://kafka.apache.org/documentation/#topicconfigs_retention.ms) (default: 7 days) or larger than [retention.bytes](https://kafka.apache.org/documentation/#topicconfigs_retention.bytes) (defaut: infinity).
+- `cleanup.policy=delete` - This is the default setting.  This policy gives Kafka permission to occasionally remove events older than [retention.ms](https://kafka.apache.org/documentation/#topicconfigs_retention.ms) (default: 7 days) or larger than [retention.bytes](https://kafka.apache.org/documentation/#topicconfigs_retention.bytes) (default: infinity).
 - `cleanup.policy=compact` - This policy gives Kafka permission to occasionally remove events that share a key with a newer event as long as [min.compaction.lag.ms](https://kafka.apache.org/documentation/#topicconfigs_min.compaction.lag.ms) (default: `0`) has passed. 
 - `cleanup.policy=compact,delete` - Both settings can be used, and this gives Kafka permission to occasionally remove events using the rules for each setting.  Think of this as an `OR` condition.  Events will be removed if `delete` OR `compact` says that event can be removed.  `compact,delete` removes the `compact`-only guarantee of keeping at least one event per key.
 
@@ -54,7 +54,7 @@ I prefer this over setting a low [min.cleanable.dirty.ratio](https://docs.conflu
 
 Kafka has no idea how many duplicate events you have on a topic. 
 
-Kafka saves events in sequential append-only segment files on-disk for each topic partition.  Segment file name are zero-padded and denote the first `offset` that segment holds.
+Kafka saves events in sequential append-only segment files on-disk for each topic partition.  Segment file names are zero-padded and denote the first `offset` that segment holds.
 
 The dirty ratio is the ratio of the number of bytes in uncleaned, "dirty", segments (where duplicates might occur) to the total number of bytes for all closed segments.  
 
@@ -65,7 +65,7 @@ Here's an example showing how Kafka uses the dirty ratio as a proxy for how many
 dirty ratio: `0.25` - clean
 
 We have two previously cleaned closed segments:
-- `000000.log` holding unique keys between offsets 0-14,999 and is 750MiB in size.  It likely does not have 15,000 events, as cleaning would have removed duplicates.
+- `000000.log` holds unique keys between offsets 0-14,999 and is 750MiB in size.  It likely does not have 15,000 events, as cleaning would have removed duplicates.
 - `015000.log` holds unique keys for offsets between 15,000-41,999 and is also 750MiB in size.  Again, there will be gaps in offsets where duplicates were removed by cleaning.
 
 We also have `042000.log`, a 500MiB closed, immutable segment that is dirty because it has not yet been cleaned.  Because it has not been cleaned, it contains all offsets between `42000` and `59999`. 
@@ -105,9 +105,9 @@ Short answer:
 - [segment.ms](https://kafka.apache.org/documentation/#topicconfigs_segment.ms) (default: `604800000`, seven days) - change to `43200000` (12 hours)
 - [max.compaction.lag.ms](https://kafka.apache.org/documentation/#topicconfigs_max.compaction.lag.ms) (default: infinity) - change to `86400000` (24 hours)
 
-Changing `segment.ms` will close the open segment at least every 12 hours so that it is "dirty" and eligible to be compacted.  If this is not changed, slow-moving topics (less than `segment.bytes=1GiB` of compacted data per week) will take one week to close the partition.
+Changing `segment.ms` will close the open segment at least every 12 hours so that it is "dirty" and eligible to be compacted.  If this is not changed, slow-moving topics (less than `segment.bytes=1GiB` of compacted data per week) will take one week to close the segment.
 
-Changing `max.compaction.lag.ms` to 24 hours will make this partition eligible for compactions once per day.  
+Changing `max.compaction.lag.ms` to 24 hours will make this partition eligible for compaction once per day.  
 
 Longer answer:
 
@@ -115,7 +115,7 @@ Most people see `min.cleanable.dirty.ratio` (default `0.5`) and think that's the
 
 Changing the `min.cleanable.dirty.ratio` is a poor choice for almost all topics.  Most people don't understand what this does and it leads to behavior that can be hard to understand.   It can also cause a partition to be cleaned far more often than is useful on fast-moving topics and can crowd out cleaning on other partitions.
 
-I prefer setting `segment.ms` to 12 hours instead of 7 days, as closing a partition twice a day is not expensive.  This is better than changing `segment.bytes` (default `1GiB` of compacted data) as that can be dangerous for fast-moving topics.  Setting `segment.bytes` to `1MiB` on a topic producing gigabytes of data per day would create thousands of files on disk.  If we set `segment.ms` to 12 hours and it only has a few megabytes of data, compaction will reconsolidate those segments back into larger `segment.bytes`-sized segments when compaction runs.
+I prefer setting `segment.ms` to 12 hours instead of 7 days, as closing a segment twice a day is not expensive.  This is better than changing `segment.bytes` (default `1GiB` of compacted data) as that can be dangerous for fast-moving topics.  Setting `segment.bytes` to `1MiB` on a topic producing gigabytes of data per day would create thousands of files on disk.  If we set `segment.ms` to 12 hours and it only has a few megabytes of data, compaction will reconsolidate those segments back into larger `segment.bytes`-sized segments when compaction runs.
 
 Setting `max.compaction.lag.ms` to 24 hours will make the partition eligible for cleaning once per day.  It does 
 not force the log cleaner to clean it exactly at the 24-hour mark.  The log cleaner will still clean the "dirtiest" eligible partition.  This setting makes the partition eligible once per day.
@@ -152,7 +152,7 @@ When the log cleaner first sees a tombstone, it writes it to the new segment alo
 
 #### How can I tell if compaction has failed on a partition?
 
-Partitions can be [marked as "uncleanable"](https://github.com/apache/kafka/blob/3ba718e1599dabcf737106df27d260ba518919e1/core/src/main/scala/kafka/log/LogCleaner.scala#L397-L399) if the log cleaner hits an exception while trying to clean it.  I've seen this happen when segment file on disk is corrupted and is unable to be parsed.
+Partitions can be [marked as "uncleanable"](https://github.com/apache/kafka/blob/3ba718e1599dabcf737106df27d260ba518919e1/core/src/main/scala/kafka/log/LogCleaner.scala#L397-L399) if the log cleaner hits an exception while trying to clean it.  I've seen this happen when a segment file on disk is corrupted and is unable to be parsed.
 
 The `WARN`-level log message will look like this:
 
@@ -189,7 +189,7 @@ There's no quick and accurate answer if the topic is compacted (`cleanup.policy=
 
 #### What signals tell if compaction cannot fully clean a partition in a single pass?
 
-If you've got access to your Kafka brokers logs, look for messages like this that are a signal that the partition cannot be cleaned in a single pass:
+If you've got access to your Kafka brokers' logs, look for messages like this that are a signal that the partition cannot be cleaned in a single pass:
 
 `INFO` log level `kafka.log.LogCleaner`:
 
@@ -302,7 +302,7 @@ Kafka stores events published to a topic on a partition (topics have `3` partiti
 
 Events with the same key are [guaranteed to all be stored on the same partition](/2021/05/02/kafka-topic-partitioning-replication.html#how-are-kafka-topics-structured).  All new events will have an `offset` value one greater than the previous event.
 
-Compaction happens at the partition-level, not at the topic-level.  If your topic somehow has the same key on multiple partitions, both partitions will keep a different event for that key (most common [if the number of partitions are changed](#if-i-have-a-compacted-topic-can-i-change-the-number-of-partitions)).
+Compaction happens at the partition-level, not at the topic-level.  If your topic somehow has the same key on multiple partitions, both partitions will keep a different event for that key (most common [if the number of partitions is changed](#if-i-have-a-compacted-topic-can-i-change-the-number-of-partitions)).
 
 When compaction runs, it creates a map of the new keys on the partition paired with the highest offset of any event seen with that key.  It will then scan the partition from the beginning and purge older events now known to have been replaced by a newer event.
 
@@ -372,7 +372,7 @@ I believe `delete.retention.ms` is a confusingly named config value.  It would b
 
 We also have a `lime` event in the open segment at offset `4`, but as the Kafka cleaner does not look at the open segment, we still have the `lime` event at offset `3` visible to consumers.
 
-After compaction, the dirty ratio for the partition above is `0.0`.  All closed segments have been cleaned and are free of duplicates.  The partition will not be cleaned again until the open partition is closed.
+After compaction, the dirty ratio for the partition above is `0.0`.  All closed segments have been cleaned and are free of duplicates.  The partition will not be cleaned again until the open segment is closed.
 
 ![more events come into open segment, which is closed](/images/2023/07/compaction-7.png "more events come into open segment, which is closed"){: .center-image }
 
@@ -382,7 +382,7 @@ More time passes, and we've written a few more values for `guava` and `kiwi` to 
 
 Our dirty ratio (assuming all events are the same size) is now `0.67` (two events in the previously cleaned segment/six events in all closed segments).
 
-The `0.67` dirty ratio exceeds the `min.cleanable.dirty.ratio` of `0.5`, and the partition is eligible to be cleaned.  The cleaner scans over the dirty offsets in the newly closed segment and creates a map MD5 key hashes to the highest offsets seen for that key:
+The `0.67` dirty ratio exceeds the `min.cleanable.dirty.ratio` of `0.5`, and the partition is eligible to be cleaned.  The cleaner scans over the dirty offsets in the newly closed segment and creates a map of MD5 key hashes to the highest offsets seen for that key:
 
 ```
 md5(lime): 4
@@ -410,7 +410,7 @@ If brokers aren't given enough cleaning resources, your partition might never ge
 
 ### LogManager and LogCleaner
 
-Each broker has a single [LogManger](https://github.com/apache/kafka/blob/3.5/core/src/main/scala/kafka/log/LogManager.scala) thread and zero or more [LogCleaner](https://github.com/apache/kafka/blob/3.5/core/src/main/scala/kafka/log/LogCleaner.scala) threads.
+Each broker has a single [LogManager](https://github.com/apache/kafka/blob/3.5/core/src/main/scala/kafka/log/LogManager.scala) thread and zero or more [LogCleaner](https://github.com/apache/kafka/blob/3.5/core/src/main/scala/kafka/log/LogCleaner.scala) threads.
 
 The `LogManager` is responsible for:
 - truncating any partitions with a `cleanup.policy` of `delete`

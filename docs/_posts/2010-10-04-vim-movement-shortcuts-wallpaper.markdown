@@ -6,7 +6,7 @@ I've recently moved back to vim (actually MacVim) after a 5 year hiatus using Te
 
 I tend to be a hands-on, visual learner, so I looked around for a nice wallpaper to help me learn and retain the panoply of vim movement commands, but all I was able to find were simple lists of commands, so I decided to [whip my own version up](https://github.com/tednaleid/vim-shortcuts-wallpaper).
 
-It shows all of the default movement commands, each command is placed relative to the center of the image and are ordered based on how far your cursor will likely travel.   All of these are active in vim's "normal" mode (though I believe most if not all of them will also work in "visual" mode.
+It shows all of the default movement commands, each command is placed relative to the center of the image and is ordered based on how far your cursor will likely travel.   All of these are active in vim's "normal" mode (though I believe most if not all of them will also work in "visual" mode).
 
 I also find it useful to set my MacVim window to be slightly transparent so that I can see the shortcuts through the window if I need to.  In MacVim 7.3 you need to turn on the Advanced->"Use experimental renderer" option.  Then you can ":set transp=20" to make it 20% transparent (which feels right to me, but you might want to move it up/down depending on your preferences).
 

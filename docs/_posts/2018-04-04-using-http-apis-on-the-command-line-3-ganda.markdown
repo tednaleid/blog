@@ -40,9 +40,9 @@ time seq 10000 |\
 
 This creates a sequence of numbers from 1 to 10,000 and pipes them to `awk` to create the urls `http://localhost:1323/1` to `http://localhost:1323/10000`.  Those urls are then piped to `xargs` which uses 8 parallel threads to do `curl` requests to a local server running an [echoserver process](https://github.com/tednaleid/echoserver) running on port `1323`. We throw away the results by piping to `/dev/null` for this test.
 
-`echoserver` simply echos back the path it is passed, so it returns responses from 1 through 10000.
+`echoserver` simply echoes back the path it is passed, so it returns responses from 1 through 10000.
 
-On my 2-core, 3 Ghz mac-mini it takes slightly over 2 minutes, for `xargs` and `curl` to make those 10k requests:
+On my 2-core, 3 GHz mac-mini it takes slightly over 2 minutes, for `xargs` and `curl` to make those 10k requests:
 
 ```
 seq 10000  0.01s user 0.00s system 84% cpu 0.010 total
@@ -344,7 +344,7 @@ Response: 200 http://httpbin.org/anything/3
   "url": "http://httpbin.org/anything/3"
 ```
 
-but ganda also allows you to parameterize the template body if you'd like to vary the body that gets posted with each request.  It will replace each `%s` in the body template with a space-delimited values after the urls that it is streamed, so with the file:
+but ganda also allows you to parameterize the template body if you'd like to vary the body that gets posted with each request.  It will replace each `%s` in the body template with the space-delimited values after the urls that it is streamed, so with the file:
 
 ```
 cat << EOF > /tmp/list_of_urls_and_values

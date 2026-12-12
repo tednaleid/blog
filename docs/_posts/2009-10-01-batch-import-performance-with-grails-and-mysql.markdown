@@ -18,7 +18,7 @@ If you're doing much more frequent imports, with heavy performance requirements 
 
 <h2>Example Naive Import Application</h2>
 
-To demonstrate the techniques, I've created a small test application.  This simple app only has Books.  It imports 100,000 randomly generated books in a single job (importing a Library of Books).  If our database already has a book with that ISBN and edition number, we want to update the title of previous book rather than creating a new book.
+To demonstrate the techniques, I've created a small test application.  This simple app only has Books.  It imports 100,000 randomly generated books in a single job (importing a Library of Books).  If our database already has a book with that ISBN and edition number, we want to update the title of the previous book rather than creating a new book.
 
 Here are the setup files that won't change as we tweak our application.
 
@@ -97,7 +97,7 @@ The Library class is a proxy for whatever the source of your import info is (a .
 
 Also, to help see how we affect timing, every 100 books the Library prints out how long it took to process the last 100 books.
 
-Here is the naive BookService that iterates through the Library that the BookController gives it.  For each book it receives a map of the books values.  It does a <code>findByIsbnAndEdition()</code> to see if the book already exists.  If it does, it updates it, otherwise it will create a new book:
+Here is the naive BookService that iterates through the Library that the BookController gives it.  For each book it receives a map of the book's values.  It does a <code>findByIsbnAndEdition()</code> to see if the book already exists.  If it does, it updates it, otherwise it will create a new book:
 
 <pre lang="groovy">
 class BookService {
@@ -159,7 +159,7 @@ trace 'org.hibernate.SQL'
 
 The <a href="https://web.archive.org/web/20190802013913/http://grails.org/plugin/p6spy">p6spy grails plugin</a> inserts a proxy between your database driver classes and Grails.  Because of this, it knows the full query, including the filled in query parameters and some timing information.
 
-This is useful by itself, but you can have the p6spy plugin log it's messages to a log4j socket appender that talks to the <a href="https://sourceforge.net/projects/sqlprofiler/">JDBC SQL Profiler</a> which will aggregate all of the information and help you decide where you've got slow queries and need indexes.
+This is useful by itself, but you can have the p6spy plugin log its messages to a log4j socket appender that talks to the <a href="https://sourceforge.net/projects/sqlprofiler/">JDBC SQL Profiler</a> which will aggregate all of the information and help you decide where you've got slow queries and need indexes.
 
 Mike Hugo has a <a href="https://web.archive.org/web/20110824041539/http://www.piragua.com/2009/06/17/grails-p6spy-and-sql-profiler/">great post on using the p6spy plugin with the JDBC SQL profiler</a>.
 
@@ -218,7 +218,7 @@ If you haven't created many indexes before, I highly suggest reading <a href="ht
 
 If MySQL is still your performance bottleneck, or if you're finding that everything else comes to a stop when you're running your batch import, check which storage engine you're using.
 
-For grails applications, I'd prefer InnoDB (or Falcon) to the default MyISAM.  MyISAM is good for read-only situations where you don't care about enforced foreign key releationships.  Switching to InnoDB has significantly increased the performance of my app in a number of situations.  InnoDB also supports row level locking, whereas MyISAM will lock the <b>entire table</b> when doing an update or an insert.
+For grails applications, I'd prefer InnoDB (or Falcon) to the default MyISAM.  MyISAM is good for read-only situations where you don't care about enforced foreign key relationships.  Switching to InnoDB has significantly increased the performance of my app in a number of situations.  InnoDB also supports row level locking, whereas MyISAM will lock the <b>entire table</b> when doing an update or an insert.
 
 If you haven't explicitly done anything, chances are that all of your grails-generated tables are MyISAM.  You can change the default storage engine for mysql by specifying a different engine in your my.cnf:
 
@@ -226,7 +226,7 @@ If you haven't explicitly done anything, chances are that all of your grails-gen
 default-storage-engine=innodb
 </pre>
 
-To see the default is for your database execute:
+To see what the default is for your database execute:
 
 <pre lang="sql">
 show engines;
@@ -317,11 +317,11 @@ This change makes everything much better.  All 100,000 books get inserted in 3 m
 
 <img src="/images/2009/09/performance_with_index_and_cleanup.png" alt="Performance with Index and Cleanup" />
 
-Also, because MySQL is now properly using indexes, the load on it is very light.  If we're looking for even more speed improvement, this would allow us to split our work up into batches and to make multiple BookService calls (potentially on different web servers).  Because we've switched to using InnoDB, we're now working with row-level locking, which isn't hostile to this approach unlike MyISAM and it's full table locking on Insert/Update.
+Also, because MySQL is now properly using indexes, the load on it is very light.  If we're looking for even more speed improvement, this would allow us to split our work up into batches and to make multiple BookService calls (potentially on different web servers).  Because we've switched to using InnoDB, we're now working with row-level locking, which isn't hostile to this approach unlike MyISAM and its full table locking on Insert/Update.
 
 <h2>Conclusion</h2>
 
-This post is just some of what can be done to improve batch performance with Grails and MySQL.  Using these tips, I was able to speed up my own imports to a level that met the speed requirments for our problem space, but kept our code much more maintainable.  Our domain object remain the canonical code representation of our database model.
+This post is just some of what can be done to improve batch performance with Grails and MySQL.  Using these tips, I was able to speed up my own imports to a level that met the speed requirements for our problem space, but kept our code much more maintainable.  Our domain objects remain the canonical code representation of our database model.
 
 There are a number of other things that could be looked at to further speed up batch performance and that could be important to your particular application/infrastructure.
 

@@ -67,7 +67,7 @@ is the producer's responsibility to ensure that records are balanced across the 
 This is useful when you want to partition your records using something other than just the key.  
 
 Kafka [uses this strategy internally on its `__consumer_offsets` topic](https://docs.confluent.io/platform/current/clients/consumer.html#consumer-groups) 
-that tracks the state all consumers' `group.id`s. Messages are keyed on `group.id` + topic name + partition, but are 
+that tracks the state of all consumers' `group.id`s. Messages are keyed on `group.id` + topic name + partition, but are 
 partitioned on just the `groupId` ([using `String.hashCode()`](https://github.com/apache/kafka/blob/2.8/core/src/main/scala/kafka/coordinator/group/GroupMetadataManager.scala#L188)).  
 This allows new consumers to subscribe to a single partition that will hold all 
 updates for their `group.id`.
@@ -79,7 +79,7 @@ kafka-console-consumer --bootstrap-server localhost:9092 --topic __consumer_offs
   --partition 0 --from-beginning
 ```
 
-Here are two example output lines for from `__consumer_offsets` partition `0`. It shows two records
+Here are two example output lines from `__consumer_offsets` partition `0`. It shows two records
 for the `my-group-id-14` group id on the `fruit-prices` topic.  One for partition `1` with a 
 commit value at `offset=5497`, and another for partition `0` with a value of `offset=3550`.
 
@@ -183,13 +183,13 @@ the batch.
 
 When the next record comes in, if that batch hasn't been sent yet, it will see if the existing batch [has room for](https://github.com/apache/kafka/blob/2.8/clients/src/main/java/org/apache/kafka/common/record/MemoryRecordsBuilder.java#L797-L801)
 the record by seeing if the _uncompressed_ record will fit into the batch.  If there isn't room, it will close that 
-batch and allocate a new buffer with this
+batch and allocate a new buffer with this record.
 
 If there is room, it will compress and add the record to the batch and leave the batch open for new records to be added.
 
 This means that if all of your messages are 32K uncompressed, every batch you have will have a single record in it.  
 If you increase the `batch.size` to 32K, you will still only have a single record in each batch.  *To get 2 or more 
-records in a batch, your `batch.size` must be greater than `(uncompressed message size) + (prevously compressed message size)`.*
+records in a batch, your `batch.size` must be greater than `(uncompressed message size) + (previously compressed message size)`.*
 
 In testing messages that were 750KiB in size, I've gotten 3x the performance by increasing my `batch.size` from 750K to
 950K because compression was allowing 2 compressed messages to fit in the batch and still seeing enough room to add
@@ -251,7 +251,7 @@ Some options for preventing this:
 3. Keep track of the offset assigned to records in the producer's `send` callback and crash before committing if they are ever out of order.  On restart, the messages will be sent again.
 4. Turn on idempotent messages with [`enable.idempotence=true`](https://kafka.apache.org/documentation/#producerconfigs_enable.idempotence) or `processing.guarantee=exactly_once` [with Kafka Streams](https://www.confluent.io/blog/enabling-exactly-once-kafka-streams/).  This adds transactions and ["exactly once" delivery of messages](https://cwiki.apache.org/confluence/display/KAFKA/KIP-447%3A+Producer+scalability+for+exactly+once+semantics) which have their own costs.
 
-Option #1 is probably the easiest, though it's worth testing the effect of your system's throughput.
+Option #1 is probably the easiest, though it's worth testing the effect on your system's throughput.
 
 ## Partition Leader and Replicas
 

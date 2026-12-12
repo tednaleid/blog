@@ -26,9 +26,9 @@ curl "http://httpbin.org/uuid"
 
 ## Why use `curl`?
 
-I use `curl` because it is almost everywhere.  It is on my work laptop, home desktop, every machine I ssh into, and every box of every developer that I work with.  Its interface is a little crufty, but if you learn a few simple options you'll be able to use anywhere.
+I use `curl` because it is almost everywhere.  It is on my work laptop, home desktop, every machine I ssh into, and every box of every developer that I work with.  Its interface is a little crufty, but if you learn a few simple options you'll be able to use it anywhere.
 
-There are friendier command-line alternatives like [httpie](https://github.com/jakubroztocil/httpie) and [resty](https://github.com/micha/resty).  I don't use those because they are likely to only be where I've manually installed them.  Other developers won't have them, so sending them commands via slack has barriers to usage and understanding ("What's `httpie`? Oh, I don't have that installed... <yak shaving starts>")
+There are friendlier command-line alternatives like [httpie](https://github.com/jakubroztocil/httpie) and [resty](https://github.com/micha/resty).  I don't use those because they are likely to only be where I've manually installed them.  Other developers won't have them, so sending them commands via slack has barriers to usage and understanding ("What's `httpie`? Oh, I don't have that installed... <yak shaving starts>")
 
 
 Why not [postman](https://www.getpostman.com/)?  Because it isn't everywhere, it doesn't compose easily with other commands (like `jq`), and it isn't easy to share with others via slack chat.
@@ -49,7 +49,7 @@ curl "http://httpbin.org/response-headers?key=val"
 
 ### Seeing verbose output for debugging
 
-It is often useful to use the `-v` (verbose) flag to see metadata about what is being sent/recieved by curl:
+It is often useful to use the `-v` (verbose) flag to see metadata about what is being sent/received by curl:
 
 ```
 curl -v "http://httpbin.org/uuid"
@@ -118,7 +118,7 @@ echo '{"field":"value"}' > postme.json
 curl -X POST -d @postme.json "http://httpbin.org/post"
 ```
 
-You can make a `HEAD` request with the `-I` flag, this can be useful in a script for checking if website is up:
+You can make a `HEAD` request with the `-I` flag, this can be useful in a script for checking if a website is up:
 
 ```
 curl -I "http://httpbin.org/uuid"
@@ -199,7 +199,7 @@ starttransfer:  %{time_starttransfer}\n
    time_total:  %{time_total}\n
 ```
 
-You can use the `-w` switch to emit timing for a request (the `@` at the beginning of the property tells `curl` to load a file rather that inline formatting):
+You can use the `-w` switch to emit timing for a request (the `@` at the beginning of the property tells `curl` to load a file rather than inline formatting):
 
 ```
 curl -w "@/tmp/curl-format.txt" "http://httpbin.org/uuid"

@@ -20,7 +20,7 @@ To understand why this is, we need to discuss some of the details of Ratpack's a
 
 ### 1. "Compute" Thread Pool
 
-This thread pool is where all requests are handled, and are where all async, non-blocking code in your app executes. Under the covers, it is a Netty epoll <a href="https://netty.io/4.0/api/io/netty/channel/EventLoopGroup.html">EventLoopGroup</a>, so it is very fast as long as you don't run any blocking operations on it (on non-linux boxes it uses NIO instead of epoll).
+This thread pool is where all requests are handled, and is where all async, non-blocking code in your app executes. Under the covers, it is a Netty epoll <a href="https://netty.io/4.0/api/io/netty/channel/EventLoopGroup.html">EventLoopGroup</a>, so it is very fast as long as you don't run any blocking operations on it (on non-linux boxes it uses NIO instead of epoll).
 
 The compute thread pool size <a href="https://github.com/ratpack/ratpack/blob/43ab4be15c32a57cd07cc342149359430417cf78/ratpack-core/src/main/java/ratpack/exec/internal/DefaultExecController.java#L51">by default</a> is <code>2 * # of CPUs</code>.  Though you can easily change it with a config value:
 
@@ -33,7 +33,7 @@ ratpack {
 
 ### 2. "Blocking" Thread Pool
 
-The Blocking thread pool is unbounded in size (till you run out of memory).  It uses a <a href="https://github.com/ratpack/ratpack/blob/43ab4be15c32a57cd07cc342149359430417cf78/ratpack-core/src/main/java/ratpack/exec/internal/DefaultExecController.java#L57">cached thread pool</a> so that it can re-use previously threads when they are available again.
+The Blocking thread pool is unbounded in size (till you run out of memory).  It uses a <a href="https://github.com/ratpack/ratpack/blob/43ab4be15c32a57cd07cc342149359430417cf78/ratpack-core/src/main/java/ratpack/exec/internal/DefaultExecController.java#L57">cached thread pool</a> so that it can re-use previously used threads when they are available again.
 
 No work is done on a blocking thread unless you explicitly ask.  Any blocking operations (like ones using traditional database drivers or file IO), should wrap their call in a <a href="https://ratpack.io/manual/current/api/ratpack/exec/Blocking.html">`Blocking`</a> method.
 
@@ -98,7 +98,7 @@ If you _do_ have asynchronous calls (including blocking calls which become async
   }
 ```
 
-The output shows that the async Promise runs after the original handler code, but it's execution stays on the same compute thread:
+The output shows that the async Promise runs after the original handler code, but its execution stays on the same compute thread:
 
 ```
 A. Original compute thread: ratpack-compute-1-2
@@ -143,7 +143,7 @@ and register it in <a href="https://gist.github.com/tednaleid/f2c7a2b6d6598026e9
 ```
 
 
-You'll see interceptor output with one `COMPUTE` thread `println` because we did not have any async or blocking work in our app, all of the work is done in a single execute segment:
+You'll see interceptor output with one `COMPUTE` thread `println` because we did not have any async or blocking work in our app, all of the work is done in a single execution segment:
 
 ```
 ratpack-compute-1-4 - 7a265c2b-82b7-4c23-9f0d-92130fff5c26 - A. Original compute thread
@@ -243,7 +243,7 @@ All work that ratpack does within an execution is on the same thread, and the wo
 
 Your requests will all be made one after the other, even though you are using fully non-blocking http APIs.
 
-Demonstrating this takes a bit of setup.  Here is stub embedded ratpack app that our application under test will use as a back-end service.  
+Demonstrating this takes a bit of setup.  Here is a stub embedded ratpack app that our application under test will use as a back-end service.  
 
 Each GET request to `http://localhost:<port>/:sleepFor>` will `sleep` and then return back to the caller.  We `sleep` on a `Blocking` thread so we don't hold up our compute threads as `sleep` is blocking!
 
@@ -382,8 +382,8 @@ If you're familiar with RxJava, you might have seen information on using a <a hr
 
 ## Understanding Ratpack Executions for Yourself
 
-If you're new to async/non-blocking programming, there will be a bit of a learning curve.  Even if you've worked with previous frameworks, every framework has it's own behavior that you need to learn, and Ratpack is no different.  I've linked to full running groovy scripts for each of the sample applications above.  I think the best way to internalize how Ratpack works is to dive in and play around with some examples for yourself.
+If you're new to async/non-blocking programming, there will be a bit of a learning curve.  Even if you've worked with previous frameworks, every framework has its own behavior that you need to learn, and Ratpack is no different.  I've linked to full running groovy scripts for each of the sample applications above.  I think the best way to internalize how Ratpack works is to dive in and play around with some examples for yourself.
 
-Hopefully this post has helped given you some tools and places to start exploring for yourself.
+Hopefully this post has helped give you some tools and places to start exploring for yourself.
 
 I'd also highly recommend the <a href="https://github.com/ratpack/ratpack">Ratpack project on GitHub</a>, I've gotten a huge amount of help from Ratpack team members as well as others in the community.  Simply lurking there has been extremely valuable, and I've always gotten a great response to getting my questions answered.
