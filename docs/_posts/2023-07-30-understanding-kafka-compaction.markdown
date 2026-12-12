@@ -1,5 +1,6 @@
 ---
 title: Understanding Kafka Compaction
+contents: true
 ---
 
 ## Understanding Kafka Compaction And Partition Cleaning

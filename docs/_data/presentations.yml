@@ -1,0 +1,34 @@
+# ABOUTME: Talks listed in the Presentations section of the home page, newest first.
+# ABOUTME: The date is the year and month the talk was given.
+
+- title: Decoupling Microservices with Kafka and Hollow
+  url: https://tednaleid.github.io/decoupling-microservices/
+  date: 2017-07
+
+- title: Intro to Elixir
+  url: https://tednaleid.github.io/intro-to-elixir/
+  date: 2015-06
+
+- title: Understanding Git
+  url: https://tednaleid.github.io/understanding-git/
+  date: 2014-07
+
+- title: Using Grails Asset Pipeline
+  url: https://tednaleid.github.io/asset-pipeline-presentation/
+  date: 2014-07
+
+- title: Functional Reactive Programming
+  url: https://tednaleid.github.io/frp_presentation/#/
+  date: 2013-12
+
+- title: Redis & Groovy & Grails
+  url: https://www.slideshare.net/tednaleid/redis-and-groovy-and-grails-gr8conf-2011
+  date: 2011-07
+
+- title: Distributed Version Control with Mercurial
+  url: https://www.slideshare.net/tednaleid/mercurial-dvcs-presentation-to-devjam-1142009-2426116
+  date: 2009-11
+
+- title: Grails build-test-data Plugin
+  url: https://www.slideshare.net/tednaleid/grails-buildtestdata-plugin-1723277
+  date: 2009-07

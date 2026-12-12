@@ -6,21 +6,9 @@ url: https://www.naleid.com
 timezone: Etc/UTC
 github_username: tednaleid
 
-theme: minima
-
 plugins:
   - jekyll-default-layout
   - jekyll-feed
   - jekyll-redirect-from
   - jekyll-seo-tag
   - jekyll-sitemap
-
-header_pages:
-  - presentations.md
-  - contact.md
-
-sass:
-  style: compressed
-  quiet_deps: true
-  silence_deprecations:
-    - import

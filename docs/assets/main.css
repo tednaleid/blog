@@ -1,0 +1,181 @@
+/* ABOUTME: The whole site's styles: dense lists and posts beside a label column on the left. */
+/* ABOUTME: Monochrome, system fonts, and colors that follow the reader's light or dark setting. */
+
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#2e2e2e, #d6d6d6);
+  --paper: light-dark(#fcfcfc, #1b1b1b);
+  --quiet: light-dark(#636363, #a0a0a0);
+  --rule: light-dark(#8c8c8c, #777777);
+  --ground: light-dark(#efefef, #2b2b2b);
+  --label: 11rem;
+  --measure: 44rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.page {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 0 1.25rem 4rem;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.2em;
+}
+
+a:hover { text-decoration-color: currentColor; }
+
+.site-header { padding-block: 1.25rem; margin-bottom: 1rem; }
+.site-title { font-weight: 700; text-decoration: none; }
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 { font-size: 1.75rem; margin-block: 0 0.25rem; }
+h2 { font-size: 1.25rem; margin-block: 2.5rem 0.5rem; }
+h3 { font-size: 1.125rem; margin-block: 2rem 0.5rem; }
+h4 { font-size: 1rem; margin-block: 2rem 0.25rem; }
+
+/* the "#" link after each post heading */
+.post-content :is(h2, h3, h4) > a[href^="#"] {
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+/* home page: a label on the left, its list on the right */
+.index-section { margin-bottom: 2.5rem; }
+.index-section > h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+
+.index-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.index-section li {
+  padding-block: 0.3rem;
+  border-top: 1px solid var(--ground);
+}
+
+.dated li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dated time {
+  order: 2;
+  flex: none;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.projects li { padding-block: 0.75rem; }
+.projects h3 { font-size: 1rem; margin: 0; }
+.projects p { margin: 0; }
+
+.forms { color: var(--quiet); font-size: 0.9375rem; }
+.forms a { margin-left: 0.5rem; }
+
+/* posts and standalone pages */
+.post > header, .post-content { max-width: var(--measure); }
+
+.post-date {
+  margin-top: 0;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.contents { font-size: 0.875rem; margin-block: 1.5rem; }
+.contents h2 { font-size: 0.875rem; margin: 0 0 0.5rem; }
+.contents ol { list-style: none; padding: 0; margin: 0; }
+.contents li { padding-block: 0.15rem; }
+.contents .level-3 { padding-left: 0.5rem; }
+.contents .level-4 { padding-left: 1rem; }
+
+.contents a {
+  display: block;
+  padding-left: 0.5rem;
+  border-left: 2px solid transparent;
+}
+
+/* the contents link for the section being read */
+.contents a[aria-current] { border-left-color: var(--ink); }
+
+@media (min-width: 56em) {
+  .index-section {
+    display: grid;
+    grid-template-columns: var(--label) 1fr;
+  }
+
+  .post {
+    display: grid;
+    grid-template-columns: var(--label) minmax(0, var(--measure));
+    gap: 0 2.5rem;
+  }
+
+  .post > header, .post-content { grid-column: 2; }
+
+  .contents {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    margin-top: 0;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  /* the diagrams are black ink on a transparent ground */
+  background: light-dark(transparent, #ffffff);
+}
+
+blockquote {
+  margin-inline: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--quiet);
+}
+
+table { border-collapse: collapse; }
+th, td { padding: 0.25rem 0.75rem; border: 1px solid var(--rule); text-align: start; }
+
+code, pre {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+}
+
+:not(pre) > code {
+  background: var(--ground);
+  padding: 0.1em 0.25em;
+}
+
+pre {
+  padding: 0.75rem 1rem;
+  background: var(--ground);
+  line-height: 1.45;
+  overflow-x: auto;
+}
+
+pre:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* syntax highlighting stays monochrome: comments recede, keywords get weight */
+.highlight :is(.c, .c1, .cm, .cp) { color: var(--quiet); }
+.highlight :is(.k, .kd, .kn, .kt) { font-weight: 600; }

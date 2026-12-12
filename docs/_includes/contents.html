@@ -1,0 +1,19 @@
+{%- comment -%}
+ABOUTME: Builds a contents list from the h2, h3, and h4 headings in rendered post HTML.
+ABOUTME: Pass the HTML as `html`; headings need the id attributes kramdown gives them.
+{%- endcomment -%}
+<nav class="contents" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+{%- assign chunks = include.html | split: '<h' -%}
+{%- for chunk in chunks -%}
+  {%- assign level = chunk | slice: 0 -%}
+  {%- assign attribute = chunk | slice: 1, 5 -%}
+  {%- if attribute != ' id="' -%}{%- continue -%}{%- endif -%}
+  {%- if level != '2' and level != '3' and level != '4' -%}{%- continue -%}{%- endif -%}
+  {%- assign quoted = chunk | split: '"' -%}
+  {%- assign label = chunk | split: '</h' | first | prepend: '<h' | strip_html | strip %}
+<li class="level-{{ level }}"><a href="#{{ quoted[1] }}">{{ label }}</a></li>
+{%- endfor %}
+</ol>
+</nav>

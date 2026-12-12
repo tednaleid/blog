@@ -1,5 +1,6 @@
 ---
 title: Kafka Topic Partitioning and Replication Critical Configuration Tips
+contents: true
 ---
 
 #### tl;dr - Kafka configs you should consider using

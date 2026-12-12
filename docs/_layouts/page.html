@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- comment -%}
+ABOUTME: A standalone page such as About or the 404 page: a title and its body.
+ABOUTME: Shares the post column so every page lines up with the home page lists.
+{%- endcomment -%}
+<article class="post">
+<header>
+<h1>{{ page.title | escape }}</h1>
+</header>
+<div class="post-content">
+{{ content }}
+</div>
+</article>

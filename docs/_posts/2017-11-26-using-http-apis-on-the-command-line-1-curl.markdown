@@ -1,5 +1,6 @@
 ---
 title: "Using HTTP APIs on the Command Line - Part 1 - curl"
+contents: true
 ---
 
 This is part 1 of a series of posts on Using HTTP APIs on the command line:

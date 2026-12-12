@@ -16,13 +16,18 @@ Run `just check` before committing. `just install-hooks` wires it to pre-commit.
 
 ## Conventions
 
-Post front matter carries only `title`, plus `redirect_from` on posts that
-predate the current URL scheme. Layouts are assigned by `jekyll-default-layout`,
-so do not add `layout:` to front matter.
+Post front matter carries `title`, plus `redirect_from` on posts that predate
+the current URL scheme, plus `contents: true` on posts long enough to want a
+contents list beside them. Layouts are assigned by `jekyll-default-layout`, so
+do not add `layout:` to front matter.
 
-`docs/_layouts`, `docs/_includes`, and `docs/_sass/minima.scss` deliberately
-override the minima theme. Anything not overridden comes from the gem, so do
-not copy theme files in without a reason to change them.
+The site has no theme gem. `docs/_layouts` and `docs/_includes` hold every
+layout, and `docs/assets/main.css` is the only stylesheet.
+
+The home page is the index of everything and the only navigation. Its Projects
+and Presentations sections render from `docs/_data/projects.yml` and
+`docs/_data/presentations.yml`. A project's description there is the same
+sentence as that repo's GitHub description, so change both together.
 
 Images go in `docs/images/YYYY/MM/` and are referenced site-relative
 (`/images/...`), never with an absolute host.

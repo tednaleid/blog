@@ -1,6 +1,7 @@
 ---
 title: "Ratpack Executions: Async + Serial, not Parallel"
 redirect_from: "/blog/2016/05/01/ratpack-executions-async-plus-serial-not-parallel"
+contents: true
 ---
 
 Developers familiar with <a href="https://ratpack.io">Ratpack</a> know that it is a non-blocking and asynchronous framework that's built on top of <a href="https://netty.io">Netty</a>.  It uses a small pool of "compute" threads (by default `2 * <# of CPUs>`) to do all of the non-blocking processing of thousands of requests a second.

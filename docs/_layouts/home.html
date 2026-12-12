@@ -1,24 +1,51 @@
 ---
 layout: default
 ---
+{%- comment -%}
+ABOUTME: The home page: one index of posts, projects, presentations, and contact links.
+ABOUTME: Projects and presentations come from the files in _data.
+{%- endcomment -%}
+{{ content }}
 
-<div class="home">
+<section class="index-section" id="writing">
+<h2>Writing</h2>
+<ul class="dated">
+{%- for post in site.posts %}
+<li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+{%- endfor %}
+</ul>
+</section>
 
-  {{ content }}
+<section class="index-section" id="projects">
+<h2>Projects</h2>
+<ul class="projects">
+{%- for project in site.data.projects %}
+<li>
+<h3><a href="{{ project.repo }}">{{ project.name | escape }}</a></h3>
+<p>{{ project.description | escape }}</p>
+<p class="forms">{{ project.forms | join: ", " | escape }}
+{%- for link in project.links %} <a href="{{ link.url | relative_url }}">{{ link.text | escape }}</a>{% endfor -%}
+</p>
+</li>
+{%- endfor %}
+</ul>
+</section>
 
-  <ul class="post-list">
-    {% for post in site.posts %}
-      <li>
-        {% assign date_format = site.minima.date_format | default: "%b %-d, %Y" %}
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
+<section class="index-section" id="presentations">
+<h2>Presentations</h2>
+<ul class="dated">
+{%- for talk in site.data.presentations %}
+<li><time datetime="{{ talk.date }}">{{ talk.date }}</time> <a href="{{ talk.url }}">{{ talk.title | escape }}</a></li>
+{%- endfor %}
+</ul>
+</section>
 
-        <h2>
-          <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-        </h2>
-      </li>
-    {% endfor %}
-  </ul>
-
-  <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
-
-</div>
+<section class="index-section" id="contact">
+<h2>Contact</h2>
+<ul>
+<li><a href="mailto:contact@naleid.com">contact@naleid.com</a></li>
+<li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
+<li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+<li><a href="{{ '/contact.html' | relative_url }}">About</a></li>
+</ul>
+</section>

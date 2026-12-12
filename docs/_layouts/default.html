@@ -1,0 +1,25 @@
+{%- comment -%}
+ABOUTME: The page shell every layout renders into: head metadata, the site title, and the main region.
+ABOUTME: The site title is the only navigation; the home page lists everything else.
+{%- endcomment -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{% seo %}
+<link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
+{% feed_meta %}
+</head>
+<body>
+<div class="page">
+<header class="site-header">
+<a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+</header>
+<main>
+{{ content }}
+</main>
+</div>
+</body>
+</html>

@@ -1,5 +1,6 @@
 ---
 title: "Using HTTP APIs on the Command Line - Part 2 - jq"
+contents: true
 ---
 
 This is part 2 of a series of posts on Using HTTP APIs on the command line:
