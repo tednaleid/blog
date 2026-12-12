@@ -377,7 +377,7 @@ You are also giving up some of the ordering guarantees that Ratpack gives you as
 
 ## Other Notes About RxJava/Ratpack 
 
-If you're familiar with RxJava, you might have seen information on using a <a href="https://reactivex.io/documentation/scheduler.html">Scheduler</a> along with the `scheduleOn` and `observeOn` methods.  We don't have direct access to a scheduler of ratpack's compute/blocking thread pools so we can't use these methods to get our work done in parallel.  Currently, `forkEach`/`bindExec` is the best way to get your `Observable` code to run in parallel.
+If you're familiar with RxJava, you might have seen information on using a <a href="https://reactivex.io/documentation/scheduler.html">Scheduler</a> along with the `subscribeOn` and `observeOn` methods.  We don't have direct access to a scheduler of ratpack's compute/blocking thread pools so we can't use these methods to get our work done in parallel.  Currently, `forkEach`/`bindExec` is the best way to get your `Observable` code to run in parallel.
 
 
 ## Understanding Ratpack Executions for Yourself

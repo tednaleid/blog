@@ -237,7 +237,7 @@ echo '[1, 2, 3, 4, 5, 6, 7]' | jq '.[-3]'
 5
 ```
 
-Array slices can be created by giving the start and end element you want, here we get the "tail" of the array by getting the 2nd element (1 as it is zero-based) to the last element in the array:
+Array slices can be created by giving the start and end element you want, here we get the middle of the array by getting the 2nd element (1 as it is zero-based) up to, but not including, the last element in the array:
 
 ```
 echo '[1, 2, 3, 4, 5, 6, 7]' | jq -c '.[1:-1]'

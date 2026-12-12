@@ -380,7 +380,7 @@ More time passes, and we've written a few more values for `guava` and `kiwi` to 
 
 ![compaction runs again and removes the 'grape' tombstone](/images/2023/07/compaction-8.png "compaction runs again and removes the 'grape' tombstone"){: .center-image }
 
-Our dirty ratio (assuming all events are the same size) is now `0.67` (two events in the previously cleaned segment/six events in all closed segments).
+Our dirty ratio (assuming all events are the same size) is now `0.67` (four events in the dirty segment/six events in all closed segments).
 
 The `0.67` dirty ratio exceeds the `min.cleanable.dirty.ratio` of `0.5`, and the partition is eligible to be cleaned.  The cleaner scans over the dirty offsets in the newly closed segment and creates a map of MD5 key hashes to the highest offsets seen for that key:
 

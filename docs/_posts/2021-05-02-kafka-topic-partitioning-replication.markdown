@@ -163,7 +163,7 @@ and CPU. It is better to offload compression to the producers if possible.
 
 ### How Many Records will fit in a Batch?
 
-Napkin math: (average compressed record's size in bytes)/(batch.size bytes - 61 bytes) 
+Napkin math: (batch.size bytes - 61 bytes)/(average compressed record's size in bytes) 
 
 The batch record header always takes up [61 bytes](https://github.com/apache/kafka/blob/2.8/clients/src/main/java/org/apache/kafka/common/record/DefaultRecordBatch.java#L127).
 
@@ -291,11 +291,11 @@ When consumers read a record, it will always come from the leader (Broker 101).
 If you `describe` a kafka topic in this state you'll see: 
 
 ```
-kafka-topics --bootstrap-server 127.0.0.1:9092 --topic user-events --describe
-Topic:user-events	PartitionCount:3	ReplicationFactor:3	Configs:min.insync.replicas=2,cleanup.policy=compact,segment.bytes=1073741824,retention.ms=172800000,min.cleanable.dirty.ratio=0.5,delete.retention.ms=86400000
-Topic: user-events  Partition: 0	Leader: 101	Replicas: 101,100,104	Isr: 101,100,104
-Topic: user-events  Partition: 1	Leader: 104	Replicas: 104,101,102	Isr: 104,101,102
-Topic: user-events  Partition: 2	Leader: 102	Replicas: 102,100,103	Isr: 102,100,103
+kafka-topics --bootstrap-server 127.0.0.1:9092 --topic fruit-prices --describe
+Topic:fruit-prices	PartitionCount:3	ReplicationFactor:3	Configs:min.insync.replicas=2,cleanup.policy=compact,segment.bytes=1073741824,retention.ms=172800000,min.cleanable.dirty.ratio=0.5,delete.retention.ms=86400000
+Topic: fruit-prices  Partition: 0	Leader: 101	Replicas: 101,100,104	Isr: 101,100,104
+Topic: fruit-prices  Partition: 1	Leader: 104	Replicas: 104,101,102	Isr: 104,101,102
+Topic: fruit-prices  Partition: 2	Leader: 102	Replicas: 102,100,103	Isr: 102,100,103
 ```
 
 The `Isr` ("In Sync Replicas") column shows that all replicas are in-sync with the leader of the partition.
@@ -316,11 +316,11 @@ consume the `"guava"` record from the leader, Broker 101.  Broker 104 being out 
 If you `describe` a Kafka topic in this state it will look like this: 
 
 ```
-kafka-topics --bootstrap-server 127.0.0.1:9092 --topic user-events --describe
-Topic:user-events	PartitionCount:3	ReplicationFactor:3	Configs:min.insync.replicas=2,cleanup.policy=compact,segment.bytes=1073741824,retention.ms=172800000,min.cleanable.dirty.ratio=0.5,delete.retention.ms=86400000
-Topic: user-events  Partition: 0	Leader: 101	Replicas: 101,100,104	Isr: 101,100
-Topic: user-events  Partition: 1	Leader: 104	Replicas: 104,101,102	Isr: 104,101,102
-Topic: user-events  Partition: 2	Leader: 102	Replicas: 102,100,103	Isr: 102,100,103
+kafka-topics --bootstrap-server 127.0.0.1:9092 --topic fruit-prices --describe
+Topic:fruit-prices	PartitionCount:3	ReplicationFactor:3	Configs:min.insync.replicas=2,cleanup.policy=compact,segment.bytes=1073741824,retention.ms=172800000,min.cleanable.dirty.ratio=0.5,delete.retention.ms=86400000
+Topic: fruit-prices  Partition: 0	Leader: 101	Replicas: 101,100,104	Isr: 101,100
+Topic: fruit-prices  Partition: 1	Leader: 104	Replicas: 104,101,102	Isr: 104,101,102
+Topic: fruit-prices  Partition: 2	Leader: 102	Replicas: 102,100,103	Isr: 102,100,103
 ```
 
 The `Replicas` column shows that there are three replicas, but only 2 `Isr` (In Sync Replicas): 101 and 100. Broker 
@@ -340,11 +340,11 @@ run out of events to process.
 If you `describe` this Kafka topic you'll see that there is only a single `Isr` ("In Sync Replica"), Broker 101, the leader.
 
 ```
-kafka-topics --bootstrap-server 127.0.0.1:9092 --topic user-events --describe
-Topic:user-events	PartitionCount:3	ReplicationFactor:3	Configs:min.insync.replicas=2,cleanup.policy=compact,segment.bytes=1073741824,retention.ms=172800000,min.cleanable.dirty.ratio=0.5,delete.retention.ms=86400000
-Topic: user-events  Partition: 0	Leader: 101	Replicas: 101,100,104	Isr: 101
-Topic: user-events  Partition: 1	Leader: 104	Replicas: 104,101,102	Isr: 104,101,102
-Topic: user-events  Partition: 2	Leader: 102	Replicas: 102,100,103	Isr: 102,100,103
+kafka-topics --bootstrap-server 127.0.0.1:9092 --topic fruit-prices --describe
+Topic:fruit-prices	PartitionCount:3	ReplicationFactor:3	Configs:min.insync.replicas=2,cleanup.policy=compact,segment.bytes=1073741824,retention.ms=172800000,min.cleanable.dirty.ratio=0.5,delete.retention.ms=86400000
+Topic: fruit-prices  Partition: 0	Leader: 101	Replicas: 101,100,104	Isr: 101
+Topic: fruit-prices  Partition: 1	Leader: 104	Replicas: 104,101,102	Isr: 104,101,102
+Topic: fruit-prices  Partition: 2	Leader: 102	Replicas: 102,100,103	Isr: 102,100,103
 ```
 
 One way to get in this situation would be if the other replicas' brokers crashed and new brokers were picked to
