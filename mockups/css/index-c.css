@@ -1,0 +1,22 @@
+/* ABOUTME: Mockup variation C of the Index-first direction: no header links or footer, everything listed on the home page. */
+/* ABOUTME: Everything not overridden here comes from index-first.css. */
+
+@import url("index-first.css");
+
+:root {
+  --ink: light-dark(#2e2e2e, #d6d6d6);
+  --paper: light-dark(#fcfcfc, #1b1b1b);
+  --quiet: light-dark(#636363, #a0a0a0);
+  --code-ground: light-dark(#efefef, #2b2b2b);
+}
+
+.site-header {
+  border-bottom: 0;
+  margin-bottom: 1rem;
+}
+
+/* the full project entries, as on the projects page */
+.page-home .projects li { padding-block: 0.75rem; }
+.page-home .projects h2 { font-size: 1rem; margin: 0; }
+.page-home .projects p { margin: 0; }
+.page-home .projects .description { color: inherit; }

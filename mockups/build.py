@@ -28,7 +28,29 @@ DIRECTIONS = {
     "document": "Document",
     "code-forward": "Code-forward",
     "index-first": "Index-first",
+    "index-a": "Index A: softer ink",
+    "index-b": "Index B: sections replace the links",
+    "index-c": "Index C: everything on the home page",
 }
+
+# how each index-first variation differs: its header links and its home page sections
+VARIANTS = {
+    "index-first": {"nav": ["Projects", "Presentations", "Contact"], "sections": ["writing", "projects"]},
+    "index-a": {"nav": ["Projects", "Presentations", "Contact"], "sections": ["writing", "projects"]},
+    "index-b": {"nav": ["Contact"], "sections": ["writing", "projects", "presentations"]},
+    "index-c": {"nav": [], "sections": ["writing", "projects-full", "presentations", "contact"]},
+}
+
+PRESENTATIONS = [
+    ("Decoupling Microservices with Kafka and Hollow", "https://tednaleid.github.io/decoupling-microservices/", "2017-07"),
+    ("Intro to Elixir", "https://tednaleid.github.io/intro-to-elixir/", "2015-06"),
+    ("Understanding Git", "https://tednaleid.github.io/understanding-git/", "2014-07"),
+    ("Using Grails Asset Pipeline", "https://tednaleid.github.io/asset-pipeline-presentation/", "2014-07"),
+    ("Functional Reactive Programming", "https://tednaleid.github.io/frp_presentation/#/", "2013-12"),
+    ("Redis & Groovy & Grails", "https://www.slideshare.net/tednaleid/redis-and-groovy-and-grails-gr8conf-2011", "2011-07"),
+    ("Distributed Version Control with Mercurial", "https://www.slideshare.net/tednaleid/mercurial-dvcs-presentation-to-devjam-1142009-2426116", "2009-11"),
+    ("Grails build-test-data Plugin", "https://www.slideshare.net/tednaleid/grails-buildtestdata-plugin-1723277", "2009-07"),
+]
 
 
 def posts():
@@ -62,6 +84,16 @@ def page(direction, name, title, main):
     others = " ".join(
         f'<a href="../{slug}/{name}.html">{label}</a>' for slug, label in DIRECTIONS.items()
     )
+    variant = VARIANTS.get(direction, VARIANTS["index-first"])
+    hrefs = {"Projects": "projects.html", "Presentations": "#", "Contact": "#"}
+    links = "\n".join(f'<a href="{hrefs[label]}">{label}</a>' for label in variant["nav"])
+    nav = f'<nav aria-label="Site">\n{links}\n</nav>' if links else ""
+    footer = (
+        ""
+        if "contact" in variant["sections"]
+        else '<footer class="site-footer">\n<a href="#">RSS feed</a>\n'
+        '<a href="https://github.com/tednaleid">GitHub</a>\n</footer>'
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -75,19 +107,12 @@ def page(direction, name, title, main):
 <div class="page">
 <header class="site-header">
 <a class="site-title" href="home.html">Ted Naleid's Notes</a>
-<nav aria-label="Site">
-<a href="projects.html">Projects</a>
-<a href="#">Presentations</a>
-<a href="#">Contact</a>
-</nav>
+{nav}
 </header>
 <main>
 {main}
 </main>
-<footer class="site-footer">
-<a href="#">RSS feed</a>
-<a href="https://github.com/tednaleid">GitHub</a>
-</footer>
+{footer}
 </div>
 <p class="mockup-switch">Mockup only, not part of the design: {others} <a href="../index.html">all</a></p>
 </body>
@@ -129,13 +154,24 @@ def project_entries(projects, compact=False):
 
 
 def home(direction, projects):
-    if direction == "index-first":
-        return (
-            '<section><h2>Writing</h2>' + post_list(lambda day: day.isoformat()) + "</section>"
-            '<section><h2><a href="projects.html">Projects</a></h2>'
-            + project_entries(projects, compact=True)
-            + "</section>"
+    if direction in VARIANTS:
+        presentations = "".join(
+            f'<li><time datetime="{month}">{month}</time> <a href="{url}">{html.escape(title)}</a></li>'
+            for title, url, month in PRESENTATIONS
         )
+        sections = {
+            "writing": "<section><h2>Writing</h2>" + post_list(lambda day: day.isoformat()) + "</section>",
+            "projects": '<section><h2><a href="projects.html">Projects</a></h2>'
+            + project_entries(projects, compact=True)
+            + "</section>",
+            "projects-full": "<section><h2>Projects</h2>" + project_entries(projects) + "</section>",
+            "presentations": f'<section><h2>Presentations</h2><ul class="posts">{presentations}</ul></section>',
+            "contact": '<section><h2>Contact</h2><ul class="plain">'
+            '<li><a href="mailto:contact@naleid.com">contact@naleid.com</a></li>'
+            '<li><a href="https://github.com/tednaleid">GitHub</a></li>'
+            '<li><a href="#">RSS feed</a></li></ul></section>',
+        }
+        return "".join(sections[name] for name in VARIANTS[direction]["sections"])
     date_text = long_date if direction == "document" else lambda day: day.isoformat()
     return f'<p class="intro">{INTRO}</p>' + post_list(date_text)
 
@@ -143,7 +179,7 @@ def home(direction, projects):
 def post(direction):
     body = post_body()
     date_text = long_date(POST_DATE) if direction == "document" else POST_DATE.isoformat()
-    toc = contents(body) if direction == "index-first" else ""
+    toc = contents(body) if direction in VARIANTS else ""
     return (
         f'<article class="post"><header><h1>{POST_TITLE}</h1>'
         f'<p class="post-date"><time datetime="{POST_DATE.isoformat()}">{date_text}</time></p></header>'

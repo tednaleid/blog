@@ -1,0 +1,10 @@
+/* ABOUTME: Mockup variation A of the Index-first direction: the same layout with softer ink. */
+/* ABOUTME: Everything not overridden here comes from index-first.css. */
+
+@import url("index-first.css");
+
+:root {
+  --ink: light-dark(#262626, #dcdcdc);
+  --paper: light-dark(#fcfcfc, #181818);
+  --quiet: light-dark(#616161, #a0a0a0);
+}
