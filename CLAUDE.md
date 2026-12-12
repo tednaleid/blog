@@ -29,5 +29,5 @@ Images go in `docs/images/YYYY/MM/` and are referenced site-relative
 
 ## Deploys
 
-Pushing to `master` runs `.github/workflows/pages.yml`, which runs `just check`
+Pushing to `main` runs `.github/workflows/pages.yml`, which runs `just check`
 and deploys only if it passes. There is no manual deploy step.

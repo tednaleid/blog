@@ -2,7 +2,7 @@
 
 Source for [www.naleid.com](https://www.naleid.com).
 
-Jekyll source lives in `docs/`. Pushing to `master` triggers
+Jekyll source lives in `docs/`. Pushing to `main` triggers
 `.github/workflows/pages.yml`, which builds the site and deploys it to GitHub
 Pages. A push whose build or link check fails does not deploy.
 

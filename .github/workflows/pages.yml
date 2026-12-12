@@ -1,11 +1,11 @@
-# ABOUTME: Builds the Jekyll site in docs/ and deploys it to GitHub Pages on every push to master.
+# ABOUTME: Builds the Jekyll site in docs/ and deploys it to GitHub Pages on every push to main.
 # ABOUTME: Replaces GitHub's legacy Pages build, which was frozen on Jekyll 3.10.
 
 name: pages
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

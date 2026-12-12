@@ -1,12 +1,12 @@
-# ABOUTME: Runs `just check` on pull requests and non-master pushes to catch breakage before it merges.
-# ABOUTME: Pushes to master are checked and deployed by pages.yml instead.
+# ABOUTME: Runs `just check` on pull requests and non-main pushes to catch breakage before it merges.
+# ABOUTME: Pushes to main are checked and deployed by pages.yml instead.
 
 name: ci
 
 on:
   pull_request:
   push:
-    branches-ignore: [master]
+    branches-ignore: [main]
 
 permissions:
   contents: read
