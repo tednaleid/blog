@@ -35,7 +35,7 @@ ABOUTME: Projects and presentations come from the files in _data.
 <h2>Presentations</h2>
 <ul class="dated">
 {%- for talk in site.data.presentations %}
-<li><time datetime="{{ talk.date }}">{{ talk.date }}</time> <a href="{{ talk.url }}">{{ talk.title | escape }}</a></li>
+<li><time datetime="{{ talk.date }}">{{ talk.date }}</time> <span><a href="{{ talk.url }}">{{ talk.title | escape }}</a>{% if talk.pdf %} <a href="{{ talk.pdf }}">PDF</a>{% endif %}</span></li>
 {%- endfor %}
 </ul>
 </section>

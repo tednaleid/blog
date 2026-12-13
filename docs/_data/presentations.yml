@@ -1,6 +1,16 @@
 # ABOUTME: Talks listed in the Presentations section of the home page, newest first.
 # ABOUTME: The date is the year and month the talk was given.
 
+- title: The Rise of Object Store Architectures
+  url: https://github.com/tednaleid/rise-of-object-store-architecture-presentation
+  pdf: https://github.com/tednaleid/rise-of-object-store-architecture-presentation/blob/main/presentation.pdf
+  date: 2025-03
+
+- title: Understanding RocksDB
+  url: https://github.com/tednaleid/understanding-rocksdb
+  pdf: https://github.com/tednaleid/understanding-rocksdb/blob/main/presentation.pdf
+  date: 2024-06
+
 - title: Decoupling Microservices with Kafka and Hollow
   url: https://tednaleid.github.io/decoupling-microservices/
   date: 2017-07
