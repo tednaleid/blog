@@ -34,6 +34,13 @@
   forms: [Claude Code plugins]
   repo: https://github.com/tednaleid/claude-plugins
 
+- name: dotfiles
+  description: >-
+    Shell, git, SSH, terminal, and Claude Code configuration for my Macs,
+    installed as symlinks with just.
+  forms: [Configuration files]
+  repo: https://github.com/tednaleid/dotfiles
+
 - name: quoth
   description: >-
     A Chrome and Firefox extension that shows a searchable, clickable
