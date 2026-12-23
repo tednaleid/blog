@@ -1,5 +1,6 @@
 ---
 title: "Bespoke tools I built for myself in 2026"
+image: /images/2026/12/tools-fiti-card.png
 ---
 
 > As C. S. Lewis said to me long ago, more or less – (I do not suppose my memory of his dicta is any more precisely accurate than his of mine: I often find strange things attributed to me in his works) – ‘if they won’t write the kind of books we want to read, we shall have to write them ourselves; but it is very laborious’.
@@ -30,9 +31,9 @@ In 2026, I created over a dozen tools that scratch an itch I had. I'm not sure i
 
 ### fiti
 
-**When sharing my screen I wanted to be able to annotate my screen to highlight what I'm presenting.**
+**When sharing my screen I wanted to be able to annotate it to highlight what I'm presenting.**
 
-[fiti](https://github.com/tednaleid/fiti) creates a drawing layer on top of my apps. It has pen, arrow, and text controls and can optionally fade them out after a few seconds.
+[fiti](https://github.com/tednaleid/fiti) creates a drawing layer on top of my apps. It has pen, arrow, and text controls and can optionally fade drawings out after a few seconds.
 
 ![The word fiti written by hand over a web page, then the page's title highlighted with three arrows drawn toward it](/images/2026/12/tools-fiti.gif)
 
@@ -43,6 +44,10 @@ In 2026, I created over a dozen tools that scratch an itch I had. I'm not sure i
 [muto](https://github.com/tednaleid/muto) turns part of a video into a GIF, with trimming, cropping, zoom and captions. The two GIFs above for fiti and limn were made with it. It has a CLI that can be easily used by agents.
 
 ![The muto window with a video open: a preview with the settings panel over it, and below it the caption track, the zoom track and the timeline](/images/2026/12/tools-muto.png)
+
+quick example meme made with Muto:
+
+![A crate captioned "ANXIETY" is nailed shut, then wheeled into a vast warehouse, captioned "DEALING WITH MY FEELINGS"](https://github.com/user-attachments/assets/77d997d0-7635-441a-bacd-d9a6d48babcc)
 
 ### quoth
 
@@ -78,3 +83,11 @@ All of these are too small to be anything like a product, but they were painful 
 - I played a bunch of [Grim Dawn](https://www.grimdawn.com/), a decade-old ARPG that I love. It's like Diablo 4 or Path of Exile 2 and has really fun build crafting. There's a part of build crafting called "devotions" that is complex and not well explained in the game. I made [grimdawn-devotions](https://github.com/tednaleid/grimdawn-devotions), a [planner that runs in the browser](https://tednaleid.github.io/grimdawn-devotions/), to help me figure out my builds.
 - Slack is built on top of Electron, but doesn't allow styling natively. Well, I can fix that up with [hackslack](https://github.com/tednaleid/hackslack). It applies my own CSS to the Slack desktop app.
 - Elgato's own software for my key lights was flaky, and not something I trusted. [keylight](https://github.com/tednaleid/keylight) directly controls my lights from a menubar app or a global keybinding.
+
+## Make your own perfect tools
+
+These are all MIT-licensed open-source apps on my personal GitHub. Each is exactly what I wanted it to be.
+
+You're welcome to use them, but if you ask me for significant changes, you're missing the point.
+
+I'm going to tell you to fork the repo and make the tool that's perfect for you.
