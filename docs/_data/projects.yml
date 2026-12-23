@@ -21,6 +21,13 @@
     - text: Open in the browser
       url: https://tednaleid.github.io/limn/
 
+- name: muto
+  description: >-
+    A macOS app and CLI that turn part of a video, or an existing GIF, into an
+    animated GIF, with trimming, cropping, zoom, and captions.
+  forms: [macOS app, CLI, Swift library]
+  repo: https://github.com/tednaleid/muto
+
 - name: veer
   description: >-
     A CLI that installs Claude Code hooks to rewrite or block the agent's tool
