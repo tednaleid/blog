@@ -30,7 +30,7 @@ In 2026, I created over a dozen tools that scratch an itch I had. I'm not sure i
 
 ### fiti
 
-**On screen shares I wanted to be able to annotate my screen to highlight what I'm presenting.**
+**When sharing my screen I wanted to be able to annotate my screen to highlight what I'm presenting.**
 
 [fiti](https://github.com/tednaleid/fiti) creates a drawing layer on top of my apps. It has pen, arrow, and text controls and can optionally fade them out after a few seconds.
 
@@ -46,7 +46,7 @@ In 2026, I created over a dozen tools that scratch an itch I had. I'm not sure i
 
 ### quoth
 
-**I was tired of scrubbing through YouTube videos to find sections, and I wanted to follow along with transcripts and make them searchable.**
+**I was tired of scrubbing through YouTube videos to find a specific section, and I wanted to follow along with transcripts.**
 
 [quoth](https://github.com/tednaleid/quoth) is a browser extension for [Chrome](https://chromewebstore.google.com/detail/quoth/gmhblbmmgbhmbanacbdikjpephmdkeab) and [Firefox](https://addons.mozilla.org/en-US/firefox/addon/quoth/) that puts a clickable transcript beside the video.
 
@@ -54,7 +54,7 @@ In 2026, I created over a dozen tools that scratch an itch I had. I'm not sure i
 
 ### veer
 
-**I was tired of reminding the agent to use my `just` recipes instead of raw `pytest`.**
+**I was tired of reminding the agent to use my `just` recipes instead of reinventing the raw commands every time.**
 
 [veer](https://github.com/tednaleid/veer) checks each command Claude Code wants to run against my rules, and rewrites or blocks it. The other Claude Code helpers I use are in [claude-plugins](https://github.com/tednaleid/claude-plugins).
 
@@ -74,7 +74,7 @@ In 2026, I created over a dozen tools that scratch an itch I had. I'm not sure i
 
 All of these are too small to be anything like a product, but they were painful for me, so I created them.
 
-- An overnight car charge failed and I found out in the morning. [grounded](https://github.com/tednaleid/grounded) watches my ChargePoint charger from the menubar.
-- I played a bunch of [Grim Dawn](https://www.grimdawn.com/), a decade-old ARPG that I love. It's like Diablo 4 or Path of Exile and has really fun build crafting. There's a part of build crafting called "devotions" that is complex and not well explained in the game. I made [grimdawn-devotions](https://github.com/tednaleid/grimdawn-devotions), a [planner that runs in the browser](https://tednaleid.github.io/grimdawn-devotions/), to help me figure out my builds.
+- An overnight car charge failed and I found out the next morning when I needed a full charge. [grounded](https://github.com/tednaleid/grounded) watches my ChargePoint charger from the menubar.
+- I played a bunch of [Grim Dawn](https://www.grimdawn.com/), a decade-old ARPG that I love. It's like Diablo 4 or Path of Exile 2 and has really fun build crafting. There's a part of build crafting called "devotions" that is complex and not well explained in the game. I made [grimdawn-devotions](https://github.com/tednaleid/grimdawn-devotions), a [planner that runs in the browser](https://tednaleid.github.io/grimdawn-devotions/), to help me figure out my builds.
 - Slack is built on top of Electron, but doesn't allow styling natively. Well, I can fix that up with [hackslack](https://github.com/tednaleid/hackslack). It applies my own CSS to the Slack desktop app.
 - Elgato's own software for my key lights was flaky, and not something I trusted. [keylight](https://github.com/tednaleid/keylight) directly controls my lights from a menubar app or a global keybinding.
