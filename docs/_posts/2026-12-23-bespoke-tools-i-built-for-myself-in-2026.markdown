@@ -69,6 +69,8 @@ quick example meme made with Muto:
 
 [sumpig](https://github.com/tednaleid/sumpig) fingerprints a directory tree and reports exactly what differs between two copies. It's very fast.
 
+![A dew-covered spider web in a barn doorway with the words "SUM PIG" woven into it, after the web in Charlotte's Web](/images/2026/12/tools-sumpig.png)
+
 ### slarc
 
 **I wanted to make specific Slack conversations available to an agent without giving it the keys to everything.**
